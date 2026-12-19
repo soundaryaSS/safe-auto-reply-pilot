@@ -234,7 +234,7 @@
       "draft": null,
       "decision": "Escalate",
       "topic": "Dispatch",
-      "reason": "Same-day or past visit, no live ETA. Third contact reports dissatisfaction",
+      "reason": "Same-day or past visit, no live ETA. 3 messages about this ticket today",
       "action": "Check with dispatch and coordinate one response after verifying the sender."
     },
     {

@@ -4,13 +4,13 @@
 
 Replay one invented inbox locally. **No model API required.** No installation beyond Node.js 22+ with npm. No network calls, email sending or ticket changes.
 
-From the repository root, run `npm start`. Open `output/review-queue.html` in a browser. Run `npm test` for the three guardrail tests.
+From the repository root, run `npm start`. Open `output/review-queue.html` in a browser. Run `npm test` for the four guardrail tests.
 
 [Watch the short browser recording](output/demo.webm) (download and open locally if GitHub shows no preview).
 
 ## Reading the queue
 
-Start with Safety. Each card includes a message ID for lookup in [the source](client-inbox.json), a reason and a suggested action. Select related IDs to jump between contacts. The JSON preserves input order.
+Start with Safety. Each card includes a message ID for lookup in [the source](client-inbox.json), a reason and a suggested action. Select related IDs to jump between contacts. The JSON preserves input order. For visits due today or earlier, dispatch inquiries escalate from the third message about that ticket on the same day.
 
 | Outcome | Messages |
 | --- | ---: |

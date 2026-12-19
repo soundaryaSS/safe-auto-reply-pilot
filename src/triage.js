@@ -52,8 +52,7 @@ export function triage({inbox, open_tickets_export: snapshot}) {
       'Verify the full reference and ownership. Never infer a match.')
     const today = received.slice(0,10)
     if (ticket.visit_date && ticket.visit_date <= today) {
-      return decide(/third mail|disappointed/.test(text) ? 'Escalate' : 'Review',
-        'Dispatch', 'Same-day or past visit, no live ETA' + (text.includes('third mail') ? '. Third contact reports dissatisfaction' : ''),
+      return decide('Review', 'Dispatch', 'Same-day or past visit, no live ETA',
         'Check with dispatch and coordinate one response after verifying the sender.')
     }
     const reply = draft(ticket, /\bkab\b/.test(text))
@@ -70,7 +69,15 @@ export function triage({inbox, open_tickets_export: snapshot}) {
     group.sort((a,b) => a.received.localeCompare(b.received))
     const latest = group.at(-1)
     const held = group.some(r => r.decision !== 'Draft')
+    const contactsByDay = new Map()
     for (const row of group) {
+      const day = row.received.slice(0,10)
+      const count = (contactsByDay.get(day) ?? 0) + 1
+      contactsByDay.set(day, count)
+      if (row.topic === 'Dispatch' && count >= 3) {
+        row.decision = 'Escalate'
+        row.reason += `. ${count} messages about this ticket today`
+      }
       row.related = group.filter(r => r !== row).map(r => r.id)
       if (row.decision !== 'Draft') continue
       if (held || row !== latest) {

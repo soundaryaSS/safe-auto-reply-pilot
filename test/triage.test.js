@@ -33,6 +33,17 @@ test('escalations override matches and keep private numbers out of both reports'
   }
 })
 
+test('dispatch escalation follows same-day ticket history regardless of wording or input order',()=>{
+  const contacts = data.inbox.filter(m=>m.body.includes('SR-40112'))
+    .map(m=>({...m,subject:'Update',body:'Any news on SR-40112?'}))
+  const replay = inbox => triage({...data,inbox}).map(r=>r.decision)
+  assert.deepEqual(replay([...contacts].reverse()),['Escalate','Review','Review'])
+  const later = {...contacts[2],received:'2026-12-12T12:22:00+05:30'}
+  assert.deepEqual(replay([...contacts.slice(0,2),later]),['Review','Review','Review'])
+  const hazard = {...contacts[2],subject:'Burning smell'}
+  assert.equal(triage({...data,inbox:[...contacts.slice(0,2),hazard]})[2].topic,'Safety')
+})
+
 test('only grounded drafts survive grouping, with no invented dates',()=>{
   assert.deepEqual(rows.filter(r=>r.draft).map(r=>r.id),['m04','m05','m09','m10','m17','m19','m22','m24'])
   assert.deepEqual(get('m12').related,['m22'])
